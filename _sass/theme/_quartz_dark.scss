@@ -1,0 +1,75 @@
+/* ==========================================================================
+    QUARTZ THEME - DARK VERSION
+    Deep smoked-slate canvas with restrained optical refraction and frosted glass.
+    ========================================================================== */
+
+/* Color codes used for the theme */
+$primary-color              : #6eaaf0;
+$gray                       : #98a0b0;
+$dark-gray                  : #2f2d27;
+$darker-gray                : #111318;
+$light-gray                 : #b5b2a8;
+
+$background                 : #111318;
+$background-light           : #181c24;
+$background-lighter         : #222732;
+$text                       : #e2e5ec;
+$link                       : #7eb6f5;
+$link-dark                  : #a8cff9;
+$link-light                 : #7eb6f5;
+
+/* Color codes used for the site */
+$danger-color               : #e07a5f;
+$info-color                 : #6eaaf0;
+$notice-color               : #98a0b0;
+$success-color              : #8fae7a;
+$warning-color              : #e0b45c;
+
+/* Other basic settings for the template */
+$border-radius              : 10px;
+$box-shadow                 : 0 1px 2px rgba(0, 0, 0, 0.28);
+$global-transition          : all 0.2s ease-in-out;
+$masthead-height            : 70px;
+$navicon-width              : 28px;
+$navicon-height             : 4px;
+$sidebar-link-max-width     : 250px;
+$sidebar-screen-min-width   : 1024px;
+
+/* Dark theme for the site */
+html[data-theme="dark"] {
+    --global-base-color                 : #{$primary-color};
+    --global-bg-color                   : #{$background};
+    --global-footer-bg-color            : #0d0f14;
+    --global-border-color               : rgba(220, 232, 252, 0.10);
+    --global-dark-border-color          : rgba(220, 232, 252, 0.18);
+    --global-code-background-color      : rgba(24, 28, 36, 0.82);
+    --global-code-text-color            : #{$text};
+    --global-fig-caption-color          : #{$gray};
+    --global-link-color                 : #{$link};
+    --global-link-color-hover           : #{$link-dark};
+    --global-link-color-visited         : #{$link-light};
+    --global-masthead-link-color        : #{$text};
+    --global-masthead-link-color-hover  : #{$primary-color};
+    --global-text-color                 : #{$text};
+    --global-text-color-light           : #{$gray};
+    --global-thead-color                : rgba(34, 39, 50, 0.85);
+
+    /* Optical smoked-glass surface and ambient prism tokens */
+    --quartz-heading-color              : #f4f6fa;
+    --quartz-masthead-bg                : rgba(17, 19, 24, 0.72);
+    --quartz-footer-bg                  : rgba(13, 15, 20, 0.74);
+    --quartz-card-bg                    : rgba(24, 28, 36, 0.66);
+    --quartz-card-bg-hover              : rgba(30, 35, 46, 0.80);
+    --quartz-chip-bg                    : rgba(34, 39, 50, 0.74);
+    --quartz-accent-soft                : rgba(110, 170, 240, 0.15);
+    --quartz-specular                   : rgba(255, 255, 255, 0.10);
+    --quartz-card-shadow                : 0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+    --quartz-card-shadow-hover          : 0 4px 12px rgba(0, 0, 0, 0.34), 0 16px 36px -12px rgba(74, 144, 232, 0.24);
+    --quartz-aura-1                     : rgba(68, 138, 232, 0.18);
+    --quartz-aura-2                     : rgba(138, 108, 224, 0.14);
+    --quartz-aura-3                     : rgba(56, 186, 204, 0.11);
+    --quartz-aura-4                     : rgba(216, 162, 98, 0.08);
+    --quartz-sheen-top                  : rgba(180, 210, 255, 0.05);
+    --quartz-grid-dot                   : rgba(210, 226, 252, 0.07);
+    --quartz-particle-secondary         : #9a8ce8;
+}

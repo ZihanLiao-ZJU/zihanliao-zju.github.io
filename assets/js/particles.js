@@ -43,9 +43,10 @@
   function readColors() {
     var css = getComputedStyle(document.documentElement);
     var dark = document.documentElement.getAttribute("data-theme") === "dark";
-    colors.accent = hexToRgb(css.getPropertyValue("--global-base-color") || "#2f6db5");
-    colors.dot = dark ? 0.55 : 0.4;
-    colors.line = dark ? 0.22 : 0.16;
+    colors.accent = hexToRgb(css.getPropertyValue("--global-base-color") || "#2b6cb0");
+    colors.secondary = hexToRgb(css.getPropertyValue("--quartz-particle-secondary") || "#5e8fd6");
+    colors.dot = dark ? 0.46 : 0.34;
+    colors.line = dark ? 0.16 : 0.11;
   }
 
   function rgba(c, a) {
@@ -60,7 +61,8 @@
       y: Math.random() * h,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
-      r: 0.8 + Math.random() * 1.4
+      r: 0.8 + Math.random() * 1.4,
+      alt: Math.random() < 0.35
     };
   }
 
@@ -137,8 +139,19 @@
     ctx.beginPath();
     for (var k = 0; k < particles.length; k++) {
       var p = particles[k];
+      if (p.alt) continue;
       ctx.moveTo(p.x + p.r, p.y);
       ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+    }
+    ctx.fill();
+
+    ctx.fillStyle = rgba(colors.secondary, colors.dot * 0.9);
+    ctx.beginPath();
+    for (var m = 0; m < particles.length; m++) {
+      var q = particles[m];
+      if (!q.alt) continue;
+      ctx.moveTo(q.x + q.r, q.y);
+      ctx.arc(q.x, q.y, q.r, 0, 6.2832);
     }
     ctx.fill();
   }

@@ -1,6 +1,7 @@
 /* ==========================================================================
-   CLAUDE STYLE
-   Warm, minimal typography and components layered on top of the base layout.
+   QUARTZ STYLE
+   Editorial typography, optical ambient backdrop and frosted porcelain /
+   smoked-glass surfaces layered cleanly on top of the base layout.
    Colors come from the theme's CSS variables, so light and dark both work.
    ========================================================================== */
 
@@ -9,7 +10,7 @@
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../fonts/claude/inter-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/editorial/inter-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -18,7 +19,7 @@
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
-  src: url("../fonts/claude/source-serif-4-latin-wght-normal.woff2") format("woff2");
+  src: url("../fonts/editorial/source-serif-4-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -27,35 +28,88 @@
   font-style: italic;
   font-weight: 200 900;
   font-display: swap;
-  src: url("../fonts/claude/source-serif-4-latin-wght-italic.woff2") format("woff2");
+  src: url("../fonts/editorial/source-serif-4-latin-wght-italic.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-$claude-serif : "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
-$claude-sans  : "Inter", -apple-system, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+$quartz-serif : "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+$quartz-sans  : "Inter", -apple-system, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 
 html {
   background-color: var(--global-bg-color);
 }
 
 body {
-  font-family: $claude-sans;
-  background-color: var(--global-bg-color);
+  position: relative;
+  font-family: $quartz-sans;
+  background-color: transparent;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Optical ambient backdrop + subtle architectural dot lattice
+   ========================================================================== */
+
+@keyframes quartz-aura-drift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(1.2%, 1.4%, 0) scale(1.03);
+  }
+  100% {
+    transform: translate3d(-0.8%, 1.8%, 0) scale(1.015);
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -14%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--quartz-sheen-top) 0%, transparent 34%),
+    radial-gradient(50% 44% at 14% 12%, var(--quartz-aura-1) 0%, transparent 74%),
+    radial-gradient(46% 42% at 88% 10%, var(--quartz-aura-2) 0%, transparent 74%),
+    radial-gradient(48% 46% at 80% 82%, var(--quartz-aura-3) 0%, transparent 76%),
+    radial-gradient(44% 40% at 18% 88%, var(--quartz-aura-4) 0%, transparent 74%);
+  filter: blur(36px);
+  transform: translate3d(0, 0, 0);
+  animation: quartz-aura-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--quartz-grid-dot) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse 88% 76% at 50% 35%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
+  mask-image: radial-gradient(ellipse 88% 76% at 50% 35%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+    transform: none;
+  }
 }
 
 h1, h2, h3, h4, h5, h6,
 .page__title,
 .author__name,
 .sidebar .author__name {
-  font-family: $claude-serif;
+  font-family: $quartz-serif;
   font-weight: 500;
-  color: var(--claude-heading-color);
+  color: var(--quartz-heading-color);
   letter-spacing: -0.01em;
 }
 
 ::selection {
-  background: var(--claude-accent-soft);
+  background: var(--quartz-accent-soft);
 }
 
 a {
@@ -67,14 +121,17 @@ a {
    ========================================================================== */
 
 .masthead {
-  background: var(--global-bg-color);
+  background: var(--quartz-masthead-bg);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: inset 0 -1px 0 var(--global-border-color), inset 0 1px 0 var(--quartz-specular);
 
   &::after {
-    background: var(--global-border-color);
+    background: transparent;
   }
 
   &__inner-wrap {
-    font-family: $claude-sans;
+    font-family: $quartz-sans;
     padding: 0.75em 1em;
   }
 }
@@ -93,10 +150,10 @@ a {
   }
 
   &--lg a {
-    font-family: $claude-serif;
+    font-family: $quartz-serif;
     font-size: 1.15em;
     font-weight: 500;
-    color: var(--claude-heading-color);
+    color: var(--quartz-heading-color);
   }
 }
 
@@ -109,7 +166,7 @@ a {
 
 .masthead__menu-item--lg.selected a,
 .masthead__menu-item--lg.selected a:hover {
-  color: var(--claude-heading-color);
+  color: var(--quartz-heading-color);
   border-bottom: none;
 }
 
@@ -118,6 +175,14 @@ a {
 
   .visible-links a:before {
     background: var(--global-base-color);
+  }
+
+  .hidden-links {
+    background: var(--quartz-card-bg-hover);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    backdrop-filter: saturate(160%) blur(14px);
+    border: 1px solid var(--global-border-color);
+    box-shadow: inset 0 1px 0 var(--quartz-specular), var(--quartz-card-shadow);
   }
 }
 
@@ -130,7 +195,8 @@ a {
   @include breakpoint($large) {
     padding: 4px;
     border: 1px solid var(--global-dark-border-color);
-    background: var(--claude-card-bg);
+    background: var(--quartz-card-bg);
+    box-shadow: inset 0 1px 0 var(--quartz-specular), var(--quartz-card-shadow);
   }
 }
 
@@ -161,7 +227,10 @@ a {
 .author__urls-wrapper button.btn--inverse {
   color: var(--global-text-color);
   border-color: var(--global-dark-border-color);
-  background: var(--claude-card-bg);
+  background: var(--quartz-card-bg);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 var(--quartz-specular);
   border-radius: 999px;
 }
 
@@ -199,7 +268,11 @@ a {
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--global-base-color);
-  background: var(--claude-accent-soft);
+  background: var(--quartz-accent-soft);
+  border: 1px solid var(--global-border-color);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 var(--quartz-specular);
   border-radius: 999px;
 }
 
@@ -234,7 +307,7 @@ a {
 
   &__year {
     flex: 0 0 3.5em;
-    font-family: $claude-serif;
+    font-family: $quartz-serif;
     font-size: 1.05em;
     color: var(--global-base-color);
   }
@@ -263,7 +336,7 @@ a {
   &__year {
     flex: 0 0 3.5em;
     padding-top: 0.1em;
-    font-family: $claude-serif;
+    font-family: $quartz-serif;
     font-size: 1.05em;
     color: var(--global-base-color);
   }
@@ -275,14 +348,14 @@ a {
   }
 
   &__title {
-    font-family: $claude-serif;
+    font-family: $quartz-serif;
     font-size: 1.08em !important;
     font-weight: 500;
     line-height: 1.4 !important;
 
     a,
     a:visited {
-      color: var(--claude-heading-color);
+      color: var(--quartz-heading-color);
       text-decoration: none;
 
       &:hover {
@@ -298,7 +371,7 @@ a {
 
   &__me {
     font-weight: 600;
-    color: var(--claude-heading-color);
+    color: var(--quartz-heading-color);
     text-decoration: underline;
     text-decoration-color: var(--global-base-color);
     text-underline-offset: 3px;
@@ -323,11 +396,14 @@ a {
   font-size: 0.82em;
   font-weight: 500;
   color: var(--global-text-color);
-  background: var(--claude-chip-bg);
+  background: var(--quartz-chip-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--global-border-color);
+  box-shadow: inset 0 1px 0 var(--quartz-specular);
   border-radius: 999px;
   text-decoration: none !important;
-  transition: all 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 
   &:hover,
   &:visited {
@@ -337,11 +413,12 @@ a {
   &:hover {
     border-color: var(--global-base-color);
     color: var(--global-base-color);
+    background: var(--quartz-card-bg-hover);
   }
 
   &--accent {
     color: var(--global-base-color) !important;
-    background: var(--claude-accent-soft);
+    background: var(--quartz-accent-soft);
     border-color: transparent;
   }
 }
@@ -361,12 +438,15 @@ a {
   display: flex;
   flex-direction: column;
   padding: 1.15em 1.25em 1em;
-  background: var(--claude-card-bg);
+  background: var(--quartz-card-bg);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
   border: 1px solid var(--global-border-color);
+  box-shadow: inset 0 1px 0 var(--quartz-specular), var(--quartz-card-shadow);
   border-radius: 14px;
   color: var(--global-text-color);
   text-decoration: none !important;
-  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
   &:hover,
   &:visited {
@@ -375,9 +455,10 @@ a {
   }
 
   &:hover {
+    background: var(--quartz-card-bg-hover);
     border-color: var(--global-base-color);
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(37, 99, 168, 0.10);
+    box-shadow: inset 0 1px 0 var(--quartz-specular), var(--quartz-card-shadow-hover);
   }
 
   &__lang {
@@ -389,7 +470,7 @@ a {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--global-base-color);
-    background: var(--claude-accent-soft);
+    background: var(--quartz-accent-soft);
     border-radius: 999px;
   }
 
@@ -454,15 +535,20 @@ a {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--claude-card-bg);
+  background: var(--quartz-card-bg);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
   border: 1px solid var(--global-border-color);
+  box-shadow: inset 0 1px 0 var(--quartz-specular), var(--quartz-card-shadow);
   border-radius: 14px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 
   &:hover,
   &:focus-within {
+    background: var(--quartz-card-bg-hover);
     border-color: var(--global-base-color);
-    box-shadow: 0 6px 18px rgba(37, 99, 168, 0.10);
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 var(--quartz-specular), var(--quartz-card-shadow-hover);
   }
 
   &__link,
@@ -586,8 +672,11 @@ body {
 .page__footer {
   position: relative;
   bottom: auto;
-  background-color: var(--global-footer-bg-color);
+  background-color: var(--quartz-footer-bg);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
   border-top: 1px solid var(--global-border-color);
+  box-shadow: inset 0 1px 0 var(--quartz-specular);
   color: var(--global-text-color-light);
 
   a {
@@ -618,13 +707,8 @@ body {
   }
 }
 
-/* Particle background (assets/js/particles.js)
+/* Particle background layer (assets/js/particles.js)
    ========================================================================== */
-
-/* The canvas sits behind the page, so the body itself must let it show through */
-body {
-  background-color: transparent;
-}
 
 .bg-fx {
   position: fixed;
@@ -634,10 +718,3 @@ body {
   z-index: -1;
   pointer-events: none;
 }
-
-.masthead {
-  background: color-mix(in srgb, var(--global-bg-color) 82%, transparent);
-  -webkit-backdrop-filter: saturate(140%) blur(10px);
-  backdrop-filter: saturate(140%) blur(10px);
-}
-

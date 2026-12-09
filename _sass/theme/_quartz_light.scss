@@ -1,0 +1,71 @@
+/* ==========================================================================
+    QUARTZ THEME - LIGHT VERSION
+    Warm alabaster porcelain canvas, optical ambient washes and crisp ink text.
+    ========================================================================== */
+
+/* Color codes used for the theme */
+$primary-color              : #2b6cb0;
+$gray                       : #6b6a64;
+$dark-gray                  : #2f2d27;
+$darker-gray                : #181a1f;
+$light-gray                 : #b5b2a8;
+$lighter-gray               : #e4e1d7;
+
+$alabaster                  : #f6f4ee;
+$alabaster-deep             : #ece8de;
+
+/* Color codes used for the site */
+$danger-color               : #b5452b;
+$info-color                 : #2b6cb0;
+$notice-color               : #6b6a64;
+$success-color              : #537345;
+$warning-color              : #c9963b;
+
+/* Other basic settings for the template */
+$border-radius              : 10px;
+$box-shadow                 : 0 1px 2px rgba(24, 34, 52, 0.06);
+$global-transition          : all 0.2s ease-in-out;
+$masthead-height            : 70px;
+$navicon-width              : 28px;
+$navicon-height             : 4px;
+$sidebar-link-max-width     : 250px;
+$sidebar-screen-min-width   : 1024px;
+
+/* Light theme for the site */
+:root {
+    --global-base-color                 : #{$primary-color};
+    --global-bg-color                   : #{$alabaster};
+    --global-footer-bg-color            : #{$alabaster-deep};
+    --global-border-color               : rgba(38, 52, 72, 0.11);
+    --global-dark-border-color          : rgba(38, 52, 72, 0.20);
+    --global-code-background-color      : rgba(236, 232, 222, 0.82);
+    --global-code-text-color            : #{$dark-gray};
+    --global-fig-caption-color          : #{$gray};
+    --global-link-color                 : #245fa1;
+    --global-link-color-hover           : #19467a;
+    --global-link-color-visited         : #245fa1;
+    --global-masthead-link-color        : #{$dark-gray};
+    --global-masthead-link-color-hover  : #{$primary-color};
+    --global-text-color                 : #{$dark-gray};
+    --global-text-color-light           : #{$gray};
+    --global-thead-color                : rgba(236, 232, 222, 0.85);
+
+    /* Optical porcelain surface and ambient prism tokens */
+    --quartz-heading-color              : #{$darker-gray};
+    --quartz-masthead-bg                : rgba(246, 244, 238, 0.74);
+    --quartz-footer-bg                  : rgba(238, 234, 225, 0.72);
+    --quartz-card-bg                    : rgba(255, 255, 255, 0.74);
+    --quartz-card-bg-hover              : rgba(255, 255, 255, 0.88);
+    --quartz-chip-bg                    : rgba(242, 239, 231, 0.78);
+    --quartz-accent-soft                : rgba(43, 108, 176, 0.10);
+    --quartz-specular                   : rgba(255, 255, 255, 0.88);
+    --quartz-card-shadow                : 0 1px 2px rgba(24, 34, 52, 0.04), 0 8px 24px -14px rgba(24, 34, 52, 0.11);
+    --quartz-card-shadow-hover          : 0 2px 6px rgba(24, 34, 52, 0.06), 0 14px 30px -12px rgba(43, 108, 176, 0.18);
+    --quartz-aura-1                     : rgba(116, 172, 240, 0.22);
+    --quartz-aura-2                     : rgba(234, 198, 146, 0.24);
+    --quartz-aura-3                     : rgba(162, 152, 232, 0.14);
+    --quartz-aura-4                     : rgba(112, 196, 208, 0.13);
+    --quartz-sheen-top                  : rgba(255, 255, 255, 0.68);
+    --quartz-grid-dot                   : rgba(38, 56, 84, 0.085);
+    --quartz-particle-secondary         : #5e8fd6;
+}
