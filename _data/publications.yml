@@ -151,11 +151,5 @@
   year: 2026
   category: preprints
   paper: "https://doi.org/10.2139/ssrn.7370862"
-
-- title: "Curse of dimensionality in Bayesian model updating"
-  authors: "Binbin Li, Zihan Liao"
-  venue: "arXiv preprint"
-  details: "arXiv:2506.17744"
-  year: 2025
-  category: preprints
   arxiv: "https://arxiv.org/abs/2506.17744"
+
