@@ -3,6 +3,15 @@
 # Fields: title, authors, venue, details, year, category, and optional links (paper, arxiv, code, code_python).
 # Author names matching site.author.name are highlighted automatically.
 
+- title: "Understanding the geometry of high dimensional Bayesian inference via projected one-dimensional measures"
+  authors: "Binbin Li, Mingzhu Chen, Sin-Chi Kuok, Zihan Liao, Armen Der Kiureghian"
+  venue: "Probabilistic Engineering Mechanics"
+  details: "87, 104116"
+  year: 2027
+  category: manuscripts
+  paper: "https://doi.org/10.1016/j.probengmech.2026.104116"
+  arxiv: "https://arxiv.org/abs/2506.17744"
+
 - title: "Tailored Deep Learning–Assisted In Situ SERS: Overcoming Surface Irregularities-Induced Large Signal Variation on Biological Tissues"
   authors: "Ling Guo, Zihan Liao, Tianxi Yang*"
   corresponding_author: true
@@ -144,12 +153,3 @@
   year: 2020
   category: conferences
   corresponding_author: true
-
-- title: "Understanding the geometry of high-dimensional Bayesian inference via projected one-dimensional measures"
-  authors: "Binbin Li, Mingzhu Chen, Sin-Chi Kuok, Zihan Liao, Armen Der Kiureghian"
-  venue: "SSRN preprint"
-  year: 2026
-  category: preprints
-  paper: "https://doi.org/10.2139/ssrn.7370862"
-  arxiv: "https://arxiv.org/abs/2506.17744"
-
