@@ -4,7 +4,8 @@
 # Author names matching site.author.name are highlighted automatically.
 
 - title: "Understanding the geometry of high dimensional Bayesian inference via projected one-dimensional measures"
-  authors: "Binbin Li, Mingzhu Chen, Sin-Chi Kuok, Zihan Liao, Armen Der Kiureghian"
+  authors: "Binbin Li*, Mingzhu Chen, Sin-Chi Kuok, Zihan Liao, Armen Der Kiureghian"
+  corresponding_author: true
   venue: "Probabilistic Engineering Mechanics"
   details: "87, 104116"
   year: 2027
